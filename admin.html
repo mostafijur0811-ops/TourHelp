@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Admin Panel | 🏆 SRS Official Tournament Manager</title>
+<meta name="theme-color" content="#0d0b1e">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="admin">
+
+  <!-- ============================= LOADING SCREEN ============================= -->
+  <div id="global-loader">
+    <div class="loader-logo"><span class="text-gradient">🏆 SRS</span></div>
+    <div class="loader-ring"></div>
+    <div class="loader-text">Verifying Admin Access</div>
+  </div>
+
+  <!-- ============================= NAVBAR ============================= -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">🏆</span>
+        <span class="brand-text">SRS Official · Admin</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">View Site</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <button class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================= ACCESS DENIED GATE ============================= -->
+  <div class="access-denied hidden" id="access-denied">
+    <div class="icon">🔒</div>
+    <h2>Admin Access Required</h2>
+    <p class="text-muted">You need to be logged in with an authorized admin account to view this page.</p>
+    <a href="login.html" class="btn btn-primary mt-16">Go to Admin Login</a>
+  </div>
+
+  <!-- ============================= ADMIN PANEL (hidden until auth confirmed) ============================= -->
+  <div class="admin-layout hidden" id="admin-layout">
+
+    <!-- ---------------- SIDEBAR ---------------- -->
+    <aside class="admin-sidebar">
+      <a href="#" class="sidebar-link active" data-section="dashboard">
+        <span class="icon">📊</span><span class="label">Dashboard</span>
+      </a>
+      <a href="#" class="sidebar-link" data-section="create">
+        <span class="icon">➕</span><span class="label">Create Tournament</span>
+      </a>
+      <a href="#" class="sidebar-link" data-section="manage">
+        <span class="icon">🗂️</span><span class="label">Manage Tournaments</span>
+      </a>
+      <a href="#" class="sidebar-link" data-section="registrations">
+        <span class="icon">👥</span><span class="label">Registrations</span>
+      </a>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-admin-badge">
+        <div class="text-muted">Logged in as</div>
+        <div class="admin-email" id="sidebar-admin-email">—</div>
+        <button class="btn btn-sm btn-outline btn-block" id="admin-logout-btn">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <!-- ---------------- MAIN CONTENT ---------------- -->
+    <main class="admin-main">
+
+      <!-- ================= DASHBOARD ================= -->
+      <section class="admin-section" id="section-dashboard">
+        <div class="admin-topbar">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Overview of your tournaments and registrations.</p>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="glass-card stat-card">
+            <div class="stat-icon">🏆</div>
+            <div>
+              <div class="stat-value" id="stat-total-tournaments">0</div>
+              <div class="stat-label">Total Tournaments</div>
+            </div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-icon">👥</div>
+            <div>
+              <div class="stat-value" id="stat-total-registrations">0</div>
+              <div class="stat-label">Total Registrations</div>
+            </div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-icon">🔓</div>
+            <div>
+              <div class="stat-value" id="stat-open-tournaments">0</div>
+              <div class="stat-label">Open for Registration</div>
+            </div>
+          </div>
+          <div class="glass-card stat-card">
+            <div class="stat-icon">🙋</div>
+            <div>
+              <div class="stat-value" id="stat-total-users">0</div>
+              <div class="stat-label">Total Users</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card admin-panel">
+          <div class="admin-panel-header">
+            <h3>Quick Actions</h3>
+          </div>
+          <div class="flex gap-12" style="flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="document.querySelector('.sidebar-link[data-section=create]').click()">➕ Create New Tournament</button>
+            <button class="btn btn-outline" onclick="document.querySelector('.sidebar-link[data-section=manage]').click()">🗂️ Manage Tournaments</button>
+            <button class="btn btn-outline" onclick="document.querySelector('.sidebar-link[data-section=registrations]').click()">👥 View Registrations</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CREATE / EDIT TOURNAMENT ================= -->
+      <section class="admin-section hidden" id="section-create">
+        <div class="admin-topbar">
+          <div>
+            <h1 id="tournament-form-title">Create Tournament</h1>
+            <p>Fill in all the details and publish when ready.</p>
+          </div>
+        </div>
+
+        <form id="tournament-form" class="glass-card admin-panel" novalidate>
+
+          <!-- Banner image URL (no Firebase Storage needed — paste a link from imgbb.com / imgur.com / any public image host) -->
+          <div class="form-group">
+            <label for="bannerUrl">Tournament Banner — Image URL</label>
+            <input type="url" id="bannerUrl" name="bannerUrl" class="form-control" placeholder="https://i.ibb.co/xxxxxxx/banner.jpg">
+            <span class="form-error"></span>
+            <span class="form-hint">Upload your image to a free host like <a href="https://imgbb.com" target="_blank" rel="noopener" style="color:var(--glow-blue);">imgbb.com</a> or <a href="https://imgur.com" target="_blank" rel="noopener" style="color:var(--glow-blue);">imgur.com</a>, then paste the direct image link here. Recommended size: 1200×600px.</span>
+            <img id="banner-preview-img" src="" alt="Banner preview" class="hidden" style="max-height:180px;border-radius:var(--radius-md);margin-top:12px;">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Tournament Name <span class="required">*</span></label>
+              <input type="text" id="name" name="name" class="form-control" placeholder="e.g. SRS Winter Showdown" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="game">Game Name <span class="required">*</span></label>
+              <input type="text" id="game" name="game" class="form-control" placeholder="e.g. Free Fire / BGMI" required>
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" class="form-control" placeholder="Tell players what this tournament is about..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="entryFee">Entry Fee (₹)</label>
+              <input type="number" id="entryFee" name="entryFee" class="form-control" placeholder="0" min="0">
+            </div>
+            <div class="form-group">
+              <label for="prizePool">Prize Pool (₹)</label>
+              <input type="number" id="prizePool" name="prizePool" class="form-control" placeholder="0" min="0">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Date <span class="required">*</span></label>
+              <input type="date" id="date" name="date" class="form-control" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="time">Time <span class="required">*</span></label>
+              <input type="time" id="time" name="time" class="form-control" required>
+              <span class="form-error"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="maps">Map(s)</label>
+              <input type="text" id="maps" name="maps" class="form-control" placeholder="e.g. Bermuda, Purgatory">
+            </div>
+            <div class="form-group">
+              <label for="mode">Mode</label>
+              <select id="mode" name="mode" class="form-control">
+                <option value="Solo">Solo</option>
+                <option value="Duo">Duo</option>
+                <option value="Squad" selected>Squad</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="slotLimit">Slot Limit <span class="required">*</span></label>
+              <input type="number" id="slotLimit" name="slotLimit" class="form-control" placeholder="e.g. 48" min="1" required>
+              <span class="form-error"></span>
+            </div>
+            <div class="form-group">
+              <label for="registrationDeadline">Registration Deadline</label>
+              <input type="datetime-local" id="registrationDeadline" name="registrationDeadline" class="form-control">
+              <span class="form-hint">Powers the live countdown on the tournament page.</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rules">Rules <span class="text-muted">(one per line)</span></label>
+            <textarea id="rules" name="rules" class="form-control" placeholder="No teaming.&#10;Emulator not allowed.&#10;Room ID shared 10 min before match."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="cgGroupLink">CG WhatsApp Group Link</label>
+            <input type="url" id="cgGroupLink" name="cgGroupLink" class="form-control" placeholder="https://chat.whatsapp.com/xxxxxxxx">
+            <span class="form-error"></span>
+            <span class="form-hint">Only revealed to players after successful registration.</span>
+          </div>
+
+          <div class="form-group">
+            <label for="regStatus">Registration Status</label>
+            <select id="regStatus" name="regStatus" class="form-control">
+              <option value="open" selected>Open</option>
+              <option value="closed">Closed</option>
+            </select>
+          </div>
+
+          <div class="flex gap-12 mt-24">
+            <button type="submit" id="tournament-submit-btn" class="btn btn-primary">Publish Tournament</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-outline hidden">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ================= MANAGE TOURNAMENTS ================= -->
+      <section class="admin-section hidden" id="section-manage">
+        <div class="admin-topbar">
+          <div>
+            <h1>Manage Tournaments</h1>
+            <p>Edit, open/close registration, or delete a tournament.</p>
+          </div>
+        </div>
+
+        <div id="admin-tournament-list"></div>
+      </section>
+
+      <!-- ================= REGISTRATIONS ================= -->
+      <section class="admin-section hidden" id="section-registrations">
+        <div class="admin-topbar">
+          <div>
+            <h1>Manage Registrations</h1>
+            <p>Approve, reject, search, or export registered teams.</p>
+          </div>
+        </div>
+
+        <div class="glass-card admin-panel">
+          <div class="admin-panel-header" style="flex-wrap:wrap;">
+            <select id="reg-tournament-select" class="form-control" style="max-width:280px;">
+              <option value="">-- Select a tournament --</option>
+            </select>
+            <div class="flex gap-12" style="flex-wrap:wrap;">
+              <input type="text" id="reg-search-input" class="form-control" placeholder="🔍 Search team / leader / UID" style="max-width:240px;">
+              <button class="btn btn-outline btn-sm" id="export-csv-btn">⬇️ Export CSV</button>
+            </div>
+          </div>
+
+          <p class="text-muted mb-16" id="reg-count-label">0 teams</p>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Team Name</th>
+                  <th>Leader</th>
+                  <th>Leader UID</th>
+                  <th>WhatsApp</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="registrations-tbody">
+                <tr><td colspan="6" class="text-center text-muted" style="padding:32px;">Select a tournament to view registrations.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============================= DELETE CONFIRMATION MODAL ============================= -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="glass-card modal-box">
+      <div class="modal-header">
+        <h3>🗑️ Delete Tournament?</h3>
+        <button class="modal-close" id="delete-cancel-btn">&times;</button>
+      </div>
+      <p class="text-secondary">Are you sure you want to delete <b id="delete-modal-target"></b>? This will permanently remove the tournament. Registrations already submitted will remain in the database but will no longer be linked to a visible tournament.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="delete-cancel-btn-2" onclick="document.getElementById('delete-modal').classList.remove('active')">Cancel</button>
+        <button class="btn btn-danger" id="delete-confirm-btn">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================= FIREBASE SDK ============================= -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- ============================= APP SCRIPTS ============================= -->
+  <script src="js/config.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

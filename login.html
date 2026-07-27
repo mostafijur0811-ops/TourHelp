@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Admin Login | 🏆 SRS Official Tournament Manager</title>
+<meta name="description" content="Admin login for SRS Official Tournament Manager.">
+<meta name="theme-color" content="#0d0b1e">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="login">
+
+  <!-- ============================= LOADING SCREEN ============================= -->
+  <div id="global-loader">
+    <div class="loader-logo"><span class="text-gradient">🏆 SRS</span></div>
+    <div class="loader-ring"></div>
+    <div class="loader-text">Checking Session...</div>
+  </div>
+
+  <!-- ============================= NAVBAR ============================= -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">🏆</span>
+        <span class="brand-text">SRS Official</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#tournaments">Tournaments</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <button class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================= MAIN ============================= -->
+  <main class="auth-wrap">
+    <div class="glass-card auth-card">
+      <div class="brand">
+        <span class="brand-badge">🏆</span>
+      </div>
+      <h1>Admin Login</h1>
+      <p class="subtitle">Restricted area — authorized administrators only</p>
+
+      <div id="login-error" class="form-error hidden" style="display:block; text-align:center; margin-bottom:16px;"></div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">Admin Email</label>
+          <input type="email" id="email" name="email" class="form-control" placeholder="admin@srsofficial.com" required autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+        </div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary btn-block">Login</button>
+      </form>
+
+      <p class="auth-footer-note">🔒 Access is restricted to whitelisted admin accounts only.</p>
+    </div>
+  </main>
+
+  <!-- ============================= FIREBASE SDK ============================= -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- ============================= APP SCRIPTS ============================= -->
+  <script src="js/config.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+
+  <script>
+    // Hide loader once auth-check initializer has run (login.html has no
+    // long-running realtime subscription, so we can hide it right away).
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(hideLoader, 400);
+    });
+  </script>
+</body>
+</html>

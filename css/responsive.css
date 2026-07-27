@@ -1,0 +1,229 @@
+/* =========================================================================
+   responsive.css
+   -------------------------------------------------------------------------
+   🏆 SRS Official Tournament Manager
+   Mobile-first responsive breakpoints layered on top of style.css /
+   admin.css. Breakpoints: 1024px (tablet), 768px (large phone),
+   480px (small phone).
+   ========================================================================= */
+
+/* ------------------------------- TABLET (<=1024px) ------------------------ */
+@media (max-width: 1024px) {
+  :root {
+    --container-width: 100%;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sticky-sidebar {
+    position: static;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-layout {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+/* -------------------------------- PHONE (<=768px) -------------------------- */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  /* --- Navbar becomes a hamburger drawer --- */
+  .nav-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 12px 20px 20px;
+    transform: translateY(-120%);
+    opacity: 0;
+    transition: transform var(--transition-base), opacity var(--transition-base);
+    z-index: 400;
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  .nav-links a.active::after {
+    display: none;
+  }
+
+  /* --- Hero / slider --- */
+  .slider {
+    height: 220px;
+  }
+
+  .slide-title {
+    font-size: 1.35rem;
+  }
+
+  .slide-content {
+    padding: 20px;
+  }
+
+  /* --- Toolbar / search --- */
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-chips {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+
+  .filter-chip {
+    flex: 0 0 auto;
+  }
+
+  /* --- Tournament grid: single column --- */
+  .tournament-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- Detail page --- */
+  .detail-banner {
+    height: 220px;
+  }
+
+  .detail-title {
+    font-size: 1.4rem;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- Footer stacks --- */
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* --- Admin layout stacks, sidebar becomes a top bar --- */
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 10px 12px;
+  }
+
+  .admin-sidebar .sidebar-link span.label {
+    display: none;
+  }
+
+  .admin-main {
+    padding: 20px 16px 60px;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-table-wrap {
+    overflow-x: auto;
+  }
+
+  .modal-box {
+    padding: 22px 18px;
+  }
+
+  .success-card,
+  .auth-card {
+    padding: 28px 20px;
+  }
+}
+
+/* --------------------------------- SMALL PHONE (<=480px) --------------------- */
+@media (max-width: 480px) {
+  .brand span.brand-text {
+    display: none;
+  }
+
+  .slide-title {
+    font-size: 1.1rem;
+  }
+
+  .slide-meta {
+    font-size: 0.78rem;
+  }
+
+  .countdown-unit span {
+    font-size: 1.05rem;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .t-card-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .share-row {
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-size: 0.86rem;
+    padding: 11px 18px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+}
+
+/* ------------------------------ TOUCH TARGET SAFETY --------------------------- */
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  .filter-chip,
+  .btn-icon,
+  .theme-toggle,
+  .nav-toggle {
+    min-height: 44px;
+  }
+}

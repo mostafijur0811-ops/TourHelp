@@ -1,0 +1,25 @@
+{
+  "name": "SRS Official Tournament Manager",
+  "short_name": "SRS Tourneys",
+  "description": "Register for the latest esports tournaments — Free Fire, BGMI, PUBG and more.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d0b1e",
+  "theme_color": "#0d0b1e",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

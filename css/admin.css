@@ -1,0 +1,284 @@
+/* =========================================================================
+   admin.css
+   -------------------------------------------------------------------------
+   🏆 SRS Official Tournament Manager
+   Styles specific to admin.html: sidebar navigation, dashboard stat
+   cards, data tables, tournament management forms.
+   ========================================================================= */
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: calc(100vh - var(--nav-height));
+}
+
+/* --------------------------------- SIDEBAR -------------------------------- */
+.admin-sidebar {
+  position: sticky;
+  top: var(--nav-height);
+  height: calc(100vh - var(--nav-height));
+  padding: 24px 16px;
+  border-right: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+
+.sidebar-link .icon {
+  font-size: 1.05rem;
+  width: 22px;
+  text-align: center;
+}
+
+.sidebar-link:hover {
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+}
+
+.sidebar-link.active {
+  background: var(--gradient-primary);
+  color: #fff;
+  box-shadow: 0 8px 20px var(--glow-blue-soft);
+}
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--border-glass);
+  margin: 12px 4px;
+}
+
+.sidebar-admin-badge {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-glass);
+  font-size: 0.78rem;
+}
+
+.sidebar-admin-badge .admin-email {
+  color: var(--text-primary);
+  font-weight: 700;
+  word-break: break-all;
+  margin: 4px 0 10px;
+}
+
+/* --------------------------------- MAIN AREA ------------------------------- */
+.admin-main {
+  padding: 28px 32px 60px;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-topbar h1 {
+  font-size: 1.5rem;
+}
+
+.admin-topbar p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* --------------------------------- STAT CARDS ------------------------------ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  background: var(--gradient-primary);
+  box-shadow: 0 8px 20px var(--glow-blue-soft);
+  flex-shrink: 0;
+}
+
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-family: var(--font-display);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* --------------------------------- ADMIN CARD PANEL ------------------------ */
+.admin-panel {
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-panel-header h3 {
+  font-size: 1.05rem;
+}
+
+/* --------------------------------- TABLES ---------------------------------- */
+.admin-table-wrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+}
+
+table.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.admin-table thead {
+  background: var(--bg-surface-2);
+}
+
+.admin-table th {
+  text-align: left;
+  padding: 13px 16px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 13px 16px;
+  border-top: 1px solid var(--border-glass);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.admin-table tbody tr {
+  transition: background var(--transition-fast);
+}
+
+.admin-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.table-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.uid-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.uid-copy:hover {
+  color: var(--glow-blue);
+}
+
+/* --------------------------------- TOURNAMENT LIST (admin) ----------------- */
+.admin-tournament-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-glass);
+  margin-bottom: 10px;
+  transition: border-color var(--transition-fast);
+}
+
+.admin-tournament-row:hover {
+  border-color: var(--glow-blue);
+}
+
+.admin-tournament-row img {
+  width: 72px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-2);
+}
+
+.admin-tournament-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-tournament-info h4 {
+  font-size: 0.94rem;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-tournament-info .meta-line {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.admin-tournament-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------- EMPTY / LOGIN GATE ----------------------- */
+.access-denied {
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.access-denied .icon {
+  font-size: 3rem;
+}

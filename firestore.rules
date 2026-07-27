@@ -1,0 +1,60 @@
+rules_version = '2';
+
+/**
+ * firestore.rules
+ * -----------------------------------------------------------------------
+ * 🏆 SRS Official Tournament Manager
+ * Paste this into Firebase Console -> Firestore Database -> Rules.
+ *
+ * IMPORTANT: Update the ADMIN_EMAILS list below to match js/config.js.
+ * Firestore rules cannot read your config.js file, so the admin email
+ * whitelist must be duplicated here.
+ * -----------------------------------------------------------------------
+ */
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Helper: is the caller a whitelisted admin? ----
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.email in [
+          'mostafijur0811@gmail.com'
+          // add more admin emails here, comma-separated, matching config.js
+        ];
+    }
+
+    // ---- TOURNAMENTS ----
+    // Anyone can read (public tournament listing / details).
+    // Only admins can create, update, or delete.
+    match /tournaments/{tournamentId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ---- REGISTRATIONS ----
+    // Anyone can submit a registration (create) AND read the registrations
+    // list. Public read is required so the registration form can check
+    // remaining slots, duplicate team names, and duplicate player UIDs
+    // before submitting (these all run as client-side Firestore queries).
+    // Only admins can update or delete — i.e. approve, reject, or remove
+    // registrations.
+    match /registrations/{registrationId} {
+      allow read: if true;
+      allow create: if request.resource.data.teamName is string &&
+                       request.resource.data.leaderUID is string &&
+                       request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+
+    // ---- USERS (optional profile collection) ----
+    match /users/{userId} {
+      allow read: if isAdmin() || request.auth.uid == userId;
+      allow write: if request.auth.uid == userId;
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

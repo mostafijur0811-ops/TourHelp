@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Register Your Team | 🏆 SRS Official Tournament Manager</title>
+<meta name="description" content="Register your squad for the tournament — enter your team and player UIDs to secure your slot.">
+<meta name="theme-color" content="#0d0b1e">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="register">
+
+  <!-- ============================= LOADING SCREEN ============================= -->
+  <div id="global-loader">
+    <div class="loader-logo"><span class="text-gradient">🏆 SRS</span></div>
+    <div class="loader-ring"></div>
+    <div class="loader-text">Loading Registration Form</div>
+  </div>
+
+  <!-- ============================= NAVBAR ============================= -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">🏆</span>
+        <span class="brand-text">SRS Official</span>
+      </a>
+      <nav class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#tournaments">Tournaments</a>
+        <span id="nav-admin-slot"><a href="login.html">Admin Login</a></span>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle-btn" aria-label="Toggle dark/light theme">🌙</button>
+        <button class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================= MAIN ============================= -->
+  <main class="container" style="max-width: 680px; padding-top: 20px; padding-bottom: 60px;">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Register</div>
+
+    <!-- ---------------- ALREADY REGISTERED — STATUS CARD (hidden unless detected) ---------------- -->
+    <div class="glass-card text-center hidden" id="already-registered-card" style="padding:36px 28px;">
+      <div class="success-icon" style="background:var(--info-soft);border-color:var(--info);font-size:2rem;">📋</div>
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">You've Already Registered</h2>
+      <p class="text-muted mb-16">Team <b id="already-reg-team">—</b> is already registered for <b id="already-reg-tournament">this tournament</b>.</p>
+      <div class="success-detail-box">
+        <div><span>Status</span> <span id="already-reg-status-badge">—</span></div>
+      </div>
+      <a href="index.html" class="btn btn-outline btn-block mt-16">Browse Other Tournaments</a>
+    </div>
+
+    <!-- ---------------- SUMMARY + FORM (hidden if already registered) ---------------- -->
+    <div id="register-form-wrap">
+      <!-- ---------------- TOURNAMENT SUMMARY STRIP ---------------- -->
+      <div class="glass-card flex gap-12" style="padding:16px; align-items:center; margin-bottom:20px;">
+        <img id="reg-banner-thumb" src="" alt="" style="width:64px;height:48px;object-fit:cover;border-radius:10px;background:var(--bg-surface-2);">
+        <div>
+          <h3 id="reg-tournament-name" style="font-size:1rem;">Loading...</h3>
+          <p class="text-muted" style="font-size:0.8rem;">
+            Entry Fee: <span id="reg-entryfee">—</span> · Slots: <span id="reg-slotlimit">—</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- ---------------- REGISTRATION FORM ---------------- -->
+      <form id="register-form" class="glass-card" style="padding:28px;" novalidate>
+        <h2 style="font-size:1.25rem;margin-bottom:20px;">📋 Team Registration</h2>
+
+      <div class="form-group">
+        <label for="teamName">Team Name <span class="required">*</span></label>
+        <input type="text" id="teamName" name="teamName" class="form-control" placeholder="e.g. Phoenix Squad" required>
+        <span class="form-error"></span>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="leaderName">Leader Name <span class="required">*</span></label>
+          <input type="text" id="leaderName" name="leaderName" class="form-control" placeholder="Full name" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="leaderUID">Leader UID <span class="required">*</span></label>
+          <input type="text" id="leaderUID" name="leaderUID" class="form-control" placeholder="In-game UID" required>
+          <span class="form-error"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="whatsapp">WhatsApp Number <span class="required">*</span></label>
+          <input type="tel" id="whatsapp" name="whatsapp" class="form-control" placeholder="+91 9XXXXXXXXX" required>
+          <span class="form-error"></span>
+        </div>
+        <div class="form-group">
+          <label for="email">Email <span class="text-muted">(optional)</span></label>
+          <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com">
+          <span class="form-error"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="player2UID">Player 2 UID <span class="required">*</span></label>
+        <input type="text" id="player2UID" name="player2UID" class="form-control" placeholder="In-game UID" required>
+        <span class="form-error"></span>
+      </div>
+
+      <div class="form-group">
+        <label for="subUID">Substitute UID <span class="text-muted">(optional)</span></label>
+        <input type="text" id="subUID" name="subUID" class="form-control" placeholder="In-game UID">
+        <span class="form-error"></span>
+      </div>
+
+      <p class="form-hint mb-16">
+        ⚠️ Duplicate team names or player UIDs already registered for this tournament will be automatically rejected.
+      </p>
+
+      <button type="submit" id="register-submit-btn" class="btn btn-primary btn-block">Submit Registration</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">© <span id="footer-year"></span> SRS Official Tournament Manager. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- ============================= FIREBASE SDK ============================= -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- ============================= APP SCRIPTS ============================= -->
+  <script src="js/config.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
